@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <!-- Basic meta tags for SEO -->
+    <title>Sleep Calculator – Find the Best Time to Sleep and Wake Up</title>
+    <meta
+      name="description"
+      content="Use this free sleep calculator to find out when to go to bed or wake up. Plan your sleep schedule around 90‑minute cycles for a restful night’s sleep."
+    />
+    <meta
+      name="keywords"
+      content="sleep calculator, bedtime calculator, wake up time, sleep cycles, sleep schedule, 90 minute cycles"
+    />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="index, follow" />
+    <!-- Open Graph tags for social sharing -->
+    <meta property="og:title" content="Sleep Calculator – Plan Your Bedtime" />
+    <meta
+      property="og:description"
+      content="Calculate your optimal bedtime and wake‑up time based on 90‑minute sleep cycles."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://example.com/" />
+    <meta property="og:image" content="" />
+    <!-- Canonical link to prevent duplicate content issues -->
+    <link rel="canonical" href="index.html" />
+    <!-- Import Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Link to external stylesheet -->
+    <link rel="stylesheet" href="style.css" />
+    <!-- Structured data: describe the web site for search engines -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebSite",
+        "name": "Sleep Calculator",
+        "url": "https://example.com/",
+        "description": "A free tool for calculating your bedtime and wake‑up time based on sleep cycles."
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="logo-container">
+        <span class="logo-icon" aria-hidden="true">😴</span>
+        <h1 class="site-title">Sleep Calculator</h1>
+      </div>
+    </header>
+    <main class="content-area">
+      <!-- Calculator for users to select their wake‑up time -->
+      <section id="wake-section" class="calculator">
+        <h2>What time do you want to wake up?</h2>
+        <div class="input-group">
+          <label for="wake-hour" class="sr-only">Hour</label>
+          <select id="wake-hour" name="wake-hour"></select>
+          <span class="separator">:</span>
+          <label for="wake-minute" class="sr-only">Minute</label>
+          <select id="wake-minute" name="wake-minute"></select>
+          <label for="wake-meridiem" class="sr-only">AM or PM</label>
+          <select id="wake-meridiem" name="wake-meridiem">
+            <option value="AM">AM</option>
+            <option value="PM">PM</option>
+          </select>
+        </div>
+        <button id="calculate-bedtime" class="action-btn">Calculate bedtime</button>
+      </section>
+      <!-- Section for users who want to go to bed immediately -->
+      <section id="sleep-now-section" class="calculator">
+        <h2>If you want to go to bed now…</h2>
+        <button id="calculate-wake" class="action-btn">Calculate wake‑up time</button>
+      </section>
+      <!-- Results section: hidden by default -->
+      <section id="result-section" class="result hidden">
+        <h2 id="result-title"></h2>
+        <p id="result-description"></p>
+        <ul id="result-times" class="result-times"></ul>
+        <p class="note">
+          If you wake up at one of these times, you’ll rise between 90‑minute
+          sleep cycles. A good night’s sleep consists of four to six complete
+          sleep cycles.
+        </p>
+        <button id="back-button" class="secondary-btn">Go back</button>
+      </section>
+      <!-- Placeholder for advertisements -->
+      <!-- <section id="ad-section" class="ad-placeholder">
+        <p>Advertisement</p>
+      </section> -->
+    </main>
+    <footer class="site-footer">
+      <p>
+        © 2025 Sleep Calculator | <a href="terms.html">Terms &amp; Privacy Policy</a>
+      </p>
+    </footer>
+    <!-- Link to script -->
+    <script src="script.js"></script>
+  </body>
+</html>

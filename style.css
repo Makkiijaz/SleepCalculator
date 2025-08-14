@@ -1,0 +1,285 @@
+/*
+ * Base styles for the Sleep Calculator
+ * This stylesheet defines a dark theme inspired by the original sleepcalculator.com
+ * site. Colors and spacing are configured with CSS variables for easy updates.
+ */
+
+:root {
+  --bg-color: #041b44;
+  --overlay-color: rgba(255, 255, 255, 0.05);
+  --primary-color: #e7d38d;
+  --text-color: #f5f5f5;
+  --accent-color: #b0c7f5;
+  --suggested-bg: rgba(231, 211, 141, 0.2);
+  --suggested-color: #e7d38d;
+  --border-radius: 8px;
+  --font-base: 'Poppins', sans-serif;
+}
+
+/* Reset default margins and set base font */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-base);
+  background: var(--bg-color);
+  color: var(--text-color);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hide screen reader only labels visually but keep them accessible */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Header styling */
+.site-header {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+
+.logo-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.logo-icon {
+  font-size: 2.5rem;
+}
+
+.site-title {
+  font-size: 2.25rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+/* Main content area */
+.content-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 1rem;
+}
+
+/* Calculator sections */
+.calculator {
+  width: 100%;
+  max-width: 500px;
+  background: var(--overlay-color);
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  margin-bottom: 1.5rem;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.calculator h2 {
+  font-size: 1.5rem;
+  margin-top: 0;
+  margin-bottom: 1rem;
+}
+
+.input-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+}
+
+select {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-color);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+}
+
+select option {
+  color: #000;
+}
+
+.separator {
+  font-size: 1.25rem;
+  margin-top: -0.1rem;
+}
+
+/* Buttons */
+.action-btn,
+.secondary-btn {
+  cursor: pointer;
+  background: var(--primary-color);
+  border: none;
+  color: #1a1a1a;
+  padding: 0.65rem 1.25rem;
+  font-size: 1rem;
+  border-radius: var(--border-radius);
+  transition: background 0.3s ease;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.25);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.action-btn:hover,
+.secondary-btn:hover {
+  background: #d6c27d;
+}
+
+/* Result section */
+.result {
+  width: 100%;
+  max-width: 600px;
+  background: var(--overlay-color);
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.result h2 {
+  margin-top: 0;
+  margin-bottom: 0.75rem;
+  font-size: 1.75rem;
+}
+
+.result p {
+  margin: 0.5rem 0 1rem;
+  line-height: 1.5;
+}
+
+.result-times {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 0;
+  margin: 1rem 0;
+}
+
+.time-item {
+  position: relative;
+  background: rgba(255, 255, 255, 0.1);
+  padding: 0.75rem 1.25rem;
+  border-radius: var(--border-radius);
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--primary-color);
+}
+
+.time-item .suggested {
+  position: absolute;
+  top: -0.4rem;
+  right: -0.4rem;
+  background: var(--suggested-bg);
+  color: var(--suggested-color);
+  font-size: 0.6rem;
+  padding: 0.15rem 0.35rem;
+  border-radius: 4px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.note {
+  font-size: 0.9rem;
+  color: var(--accent-color);
+  max-width: 500px;
+  margin: 0 auto 1.5rem;
+}
+
+/* Ad placeholder styling */
+.ad-placeholder {
+  width: 100%;
+  max-width: 728px;
+  margin: 1rem auto;
+  padding: 1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+  text-align: center;
+  border-radius: var(--border-radius);
+  color: var(--accent-color);
+  font-size: 0.9rem;
+}
+
+/* Footer styling */
+.site-footer {
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.8rem;
+  background: rgba(255, 255, 255, 0.03);
+  color: var(--accent-color);
+}
+
+.site-footer a {
+  color: var(--primary-color);
+  text-decoration: none;
+}
+
+.site-footer a:hover {
+  text-decoration: underline;
+}
+
+/* Hide hidden sections */
+.hidden {
+  display: none;
+}
+
+/* Terms page overrides */
+.terms-page main {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+.terms-page h1 {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+}
+
+.terms-page h2 {
+  font-size: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.terms-page ul {
+  margin: 0.5rem 0 1rem 1.5rem;
+}
+
+.terms-page li {
+  margin-bottom: 0.5rem;
+  line-height: 1.5;
+}
+
+@media (max-width: 600px) {
+  .calculator,
+  .result {
+    padding: 1rem;
+  }
+
+  .site-title {
+    font-size: 1.75rem;
+  }
+
+  .action-btn,
+  .secondary-btn {
+    width: 100%;
+    box-sizing: border-box;
+  }
+}
